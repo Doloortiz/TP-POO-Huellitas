@@ -13,6 +13,7 @@ import javax.swing.SwingUtilities;
 
 import AtencionHistoriaClinica.HistoriaClinica;
 import Excepciones.RegistroDuplicadoException;
+import Excepciones.ReglaNegocioException;
 import Excepciones.RegistroNoEncontradoException;
 import FacturacionNotificaciones.NotificadorEmail;
 import FacturacionNotificaciones.ServicioNotificaciones;
@@ -27,6 +28,8 @@ import PersonasMascota.Dueño;
 import PersonasMascota.Gato;
 import PersonasMascota.Perro;
 import PersonasMascota.Veterinario;
+import AtencionHistoriaClinica.Consulta;
+import ObraSocial.PlanBasico;
 
 // Punto de entrada de la aplicación: inicializa la persistencia, carga datos y abre el login.
 
@@ -312,8 +315,44 @@ public class Main {
 
             clinica.registrarMascota(d2, gato1);
 
+            // ==============================
+            // CONSULTAS CONFIRMADAS
+            // ==============================
+
+            Consulta consultaBobby = new Consulta(
+                    1,
+                    vet1,
+                    "Control anual y chequeo general",
+                    perro1.getPesoActual(),
+                    "Paciente sano, buen estado",
+                    "Se indica amoxicilina preventiva por raspadura leve"
+            );
+            consultaBobby.setMascota(perro1);
+            consultaBobby.agregarTratamiento(amoxicilina, "1 comp", "cada 12 hs", "7 días");
+            consultaBobby.confirmarConsulta();
+            perro1.getHistoriaClinica().agregarConsulta(consultaBobby);
+
+            Consulta consultaMichi = new Consulta(
+                    2,
+                    vet2,
+                    "Consulta dermatológica y antiparasitario",
+                    gato1.getPesoActual(),
+                    "Presencia leve de pulgas",
+                    "Aplicación de pipeta antipulgas en consultorio"
+            );
+            consultaMichi.setMascota(gato1);
+            consultaMichi.agregarTratamiento(pipeta, "1 pipeta", "dosis única", "1 día");
+            consultaMichi.confirmarConsulta();
+            gato1.getHistoriaClinica().agregarConsulta(consultaMichi);
+
+            // ==============================
+            // AFILIACIÓN A OBRA SOCIAL
+            // ==============================
+
+            clinica.getObraSocial().afiliarMascota(perro1, new PlanBasico());
+
         } catch (RegistroDuplicadoException |
-                 RegistroNoEncontradoException e) {
+                 RegistroNoEncontradoException | ReglaNegocioException e) {
 
             System.err.println(
                     "Aviso al cargar datos iniciales: " + e.getMessage()
