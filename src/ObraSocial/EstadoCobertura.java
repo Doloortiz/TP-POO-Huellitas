@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 public enum EstadoCobertura implements Serializable {
     ACTIVA("Activa"),
-    SUSPENDIDA("Suspendida por Mora"),
+    SUSPENDIDA("Suspendida"),
     DADA_DE_BAJA("Dada de Baja");
 
     private final String descripcion;

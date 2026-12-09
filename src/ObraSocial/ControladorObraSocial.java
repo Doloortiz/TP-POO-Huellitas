@@ -109,6 +109,9 @@ public class ControladorObraSocial implements Serializable {
     public void reactivarAfiliacion(String numeroCredencial) throws ReglaNegocioException {
         AfiliacionPlan afil = buscarPorCredencial(numeroCredencial);
         if (afil == null) throw new ReglaNegocioException("Credencial inexistente.");
+        if (afil.getEstado() == EstadoCobertura.DADA_DE_BAJA) {
+            throw new ReglaNegocioException("No se peude reactivar una afiliación dada de baja definitiva. Debe crear una nueva afiliación.");
+        }
         if (afil.getEstado() == EstadoCobertura.ACTIVA) {
             throw new ReglaNegocioException("La afiliación ya se encuentra ACTIVA.");
         }
@@ -130,7 +133,7 @@ public class ControladorObraSocial implements Serializable {
     public AfiliacionPlan buscarPorMascota(Mascota m) {
         if (m == null) return null;
         for (AfiliacionPlan afil : afiliados.values()) {
-            if (afil.getMascota().equals(m)) {
+            if (afil.getMascota().equals(m) && afil.getEstado() != EstadoCobertura.DADA_DE_BAJA) {
                 return afil;
             }
         }
