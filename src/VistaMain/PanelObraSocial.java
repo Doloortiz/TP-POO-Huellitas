@@ -328,7 +328,7 @@ public class PanelObraSocial extends JPanel {
                     + "Estado: " + afil.getEstado();
 
             if (afil.getMesesAdeudados() >= 2) {
-                mensaje += "\n\n⚠️ ¡ATENCIÓN! Al acumular 2 o más cuotas impagas, la cobertura fue SUSPENDIDA automáticamente (RN6.3).";
+                mensaje += "\n\n⚠️ ¡ATENCIÓN! Al acumular 2 o más cuotas impagas, la cobertura fue SUSPENDIDA automáticamente.";
             }
             JOptionPane.showMessageDialog(this, mensaje, "Simulación de Mora", JOptionPane.INFORMATION_MESSAGE);
         }
